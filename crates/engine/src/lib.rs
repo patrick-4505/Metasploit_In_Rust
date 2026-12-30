@@ -1,4 +1,6 @@
 use std::collections::HashMap;
+pub mod modules;
+
 
 pub trait Module {
     fn name(&self) -> String;
@@ -42,6 +44,10 @@ impl Registry {
 
     pub fn get(&self, name: &str) -> Option<&Box<dyn Module>> {
         self.modules.get(name)
+    }
+
+    pub fn list(&self) -> Vec<&Box<dyn Module>> {
+        self.modules.values().collect()
     }
 }
 
